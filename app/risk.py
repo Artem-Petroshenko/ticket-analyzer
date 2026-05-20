@@ -51,11 +51,4 @@ def needs_human_review(risk_level: str, ticket: TicketRequest) -> bool:
     if risk_level in ("high", "critical"):
         return True
 
-    if ticket.priority in ("high", "critical"):
-        return True
-
-    if ticket.metrics:
-        if ticket.metrics.affected_users and ticket.metrics.affected_users >= AFFECTED_USERS_HIGH_THRESHOLD:
-            return True
-
     return False
